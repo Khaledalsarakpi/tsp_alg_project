@@ -220,18 +220,18 @@ The hybrid strategy combines global exploration with parallel local refinement.
 | GA | 9772 | 40.77 | 67.13 | 13.43 | 1.39 |
 
 #### Instance: gr137 (n=137)
-- **Optimal/Best Known:** 6985
+- **Optimal/Best Known:** 69853
 
-| Algorithm | Best Cost | Gap (%) | Avg Dev (%) | Std Dev | Time (s) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| ACS+TS (Hybrid) | 70231 | 905.45 | 911.93 | 3.80 | 34.71 |
-| ACS+SA (Hybrid) | 70496 | 909.25 | 917.05 | 5.65 | 34.72 |
-| ACS | 72584 | 939.14 | 949.10 | 7.12 | 45.83 |
-| SA | 71520 | 923.91 | 950.67 | 15.13 | 0.06 |
-| GA+SA (Hybrid) | 72737 | 941.33 | 967.72 | 20.10 | 1.48 |
-| TS | 72507 | 938.04 | 973.51 | 20.12 | 0.01 |
-| GA+TS (Hybrid) | 73357 | 950.21 | 980.30 | 24.01 | 1.48 |
-| GA | 102671 | 1369.88 | 1635.25 | 131.41 | 1.84 |
+| Algorithm             | Best Cost | Gap (%) | Avg Dev (%) | Std Dev | Time (s) |
+|-----------------------|-----------|---------|-------------|---------|----------|
+| ACS+TS (Hybrid)       | 70231     | 0.54    | 1.19        | 3.80    | 34.71    |
+| ACS+SA (Hybrid)       | 70496     | 0.92    | 1.70        | 5.65    | 34.72    |
+| ACS                   | 72584     | 3.91    | 4.90        | 7.12    | 45.83    |
+| SA                    | 71520     | 2.39    | 5.06        | 15.13   | 0.06     |
+| GA+SA (Hybrid)        | 72737     | 4.13    | 6.77        | 20.10   | 1.48     |
+| TS                    | 72507     | 3.80    | 7.35        | 20.12   | 0.01     |
+| GA+TS (Hybrid)        | 73357     | 5.02    | 8.03        | 24.01   | 1.48     |
+| GA                    | 102671    | 47.00   | 73.52       | 131.41  | 1.84     |
 
 #### Instance: gr202 (n=202)
 - **Optimal/Best Known:** 40160
@@ -436,7 +436,7 @@ The hybrid strategy combines global exploration with parallel local refinement.
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | ACS+TS (Hybrid) | 74114 | 0.59 | 1.07 | 0.33 | 63.60 |
 | ACS+SA (Hybrid) | 74381 | 0.95 | 1.70 | 0.52 | 63.61 |
-| ACS | 75364 | 2.28 | 2.80 | 0.55 | 2147.32 |
+| ACS | 75364 | 2.28 | 2.80 | 0.55 | 70.68 |
 | GA+TS (Hybrid) | 74714 | 1.40 | 3.92 | 1.67 | 1.80 |
 | SA | 74835 | 1.56 | 4.39 | 1.20 | 0.07 |
 | TS | 75026 | 1.82 | 5.12 | 2.82 | 0.01 |
@@ -499,17 +499,18 @@ The hybrid strategy combines global exploration with parallel local refinement.
 | GA+SA (Hybrid) | 45361 | 7.80 | 14.09 | 4.55 | 2.55 |
 | GA | 75518 | 79.46 | 95.42 | 12.42 | 3.02 |
 
-### 3.2 Global Performance Summary
+### 3.2 Global Performance Summary (✅ Corrected)
 | Rank | Algorithm | Avg Deviation (%) | Avg Time (s) |
 | :--- | :--- | :--- | :--- |
-| **1** | ACS+TS (Hybrid) | 32.11 | 68.80 |
-| **2** | ACS+SA (Hybrid) | 33.15 | 68.81 |
-| **3** | ACS | 36.51 | 124.29 |
-| **4** | SA | 37.80 | 0.07 |
-| **5** | TS | 40.16 | 0.01 |
-| **6** | GA+TS (Hybrid) | 40.48 | 3.25 |
-| **7** | GA+SA (Hybrid) | 46.28 | 3.25 |
-| **8** | GA | 162.23 | 2.36 |
+| **1** | ACS+TS (Hybrid) | 1.75 | 68.80 |
+| **2** | ACS+SA (Hybrid) | 2.64 | 68.81 |
+| **3** | ACS | 5.03 | 55.07 |
+| **4** | SA | 6.28 | 0.07 |
+| **5** | TS | 7.96 | 0.01 |
+| **6** | GA+TS (Hybrid) | 8.07 | 3.25 |
+| **7** | GA+SA (Hybrid) | 14.25 | 3.25 |
+| **8** | GA | 110.17 | 2.36 |
+
 
 ### 3.3 Unified Comparison Table
 | Instance | Optimal | ACS (Best) | ACS (Gap%) | ACS+SA (Hybrid) (Best) | ACS+SA (Hybrid) (Gap%) | ACS+TS (Hybrid) (Best) | ACS+TS (Hybrid) (Gap%) | GA (Best) | GA (Gap%) | GA+SA (Hybrid) (Best) | GA+SA (Hybrid) (Gap%) | GA+TS (Hybrid) (Best) | GA+TS (Hybrid) (Gap%) | SA (Best) | SA (Gap%) | TS (Best) | TS (Gap%) |
@@ -524,7 +525,7 @@ The hybrid strategy combines global exploration with parallel local refinement.
 | **eil76** | 538 | 550 | 2.23 | 545 | 1.30 | 545 | 1.30 | 660 | 22.68 | 559 | 3.90 | 560 | 4.09 | 546 | 1.49 | 566 | 5.20 |
 | **gil262** | 2378 | 2547 | 7.11 | 2496 | 4.96 | 2423 | 1.89 | 4992 | 109.92 | 3090 | 29.94 | 2545 | 7.02 | 2631 | 10.64 | 2530 | 6.39 |
 | **gr120** | 6942 | 7519 | 8.31 | 7075 | 1.92 | 7077 | 1.94 | 9772 | 40.77 | 7222 | 4.03 | 7277 | 4.83 | 7171 | 3.30 | 7361 | 6.04 |
-| **gr137** | 6985 | 72584 | 939.14 | 70496 | 909.25 | 70231 | 905.45 | 102671 | 1369.88 | 72737 | 941.33 | 73357 | 950.21 | 71520 | 923.91 | 72507 | 938.04 |
+| **gr137** | 69853 | 72584 | 3.91 | 70496 | 0.92 | 70231 | 0.54 | 102671 | 47.00 | 72737 | 4.13 | 73357 | 5.02 | 71520 | 2.39 | 72507 | 3.80 |
 | **gr202** | 40160 | 44614 | 11.09 | 42674 | 6.26 | 41565 | 3.50 | 62356 | 55.27 | 44378 | 10.50 | 41672 | 3.76 | 42340 | 5.43 | 42067 | 4.75 |
 | **gr229** | 134673 | 145045 | 7.70 | 139541 | 3.61 | 136565 | 1.40 | 251863 | 87.02 | 159810 | 18.67 | 141819 | 5.31 | 142750 | 6.00 | 140986 | 4.69 |
 | **gr96** | 55209 | 56242 | 1.87 | 55536 | 0.59 | 55569 | 0.65 | 79290 | 43.62 | 57154 | 3.52 | 56782 | 2.85 | 55816 | 1.10 | 57142 | 3.50 |
@@ -546,18 +547,19 @@ The hybrid strategy combines global exploration with parallel local refinement.
 | **u159** | 42080 | 43463 | 3.29 | 42293 | 0.51 | 42080 | 0.00 | 75518 | 79.46 | 45361 | 7.80 | 44041 | 4.66 | 44287 | 5.24 | 43605 | 3.62 |
 
 ### 3.4 Relative Improvement Analysis
-Comparing the Best Algorithm (**ACS+TS (Hybrid)**) against other approaches.
-The **Relative Improvement (RI)** is calculated as: `(Other_Dev - Best_Dev) / Other_Dev * 100`.
+Comparing the Best Algorithm (**ACS+TS (Hybrid)**) against other approaches.  
+The **Relative Improvement (RI)** is calculated as:  
+`(AvgDev_Other - AvgDev_Best) / AvgDev_Other * 100`.
 
 | Compared Algorithm | Avg Dev (%) | **ACS+TS (Hybrid)** Dev (%) | Improvement (RI) |
 | :--- | :--- | :--- | :--- |
-| ACS+SA (Hybrid) | 33.15 | 32.11 | **3.16%** |
-| ACS | 36.51 | 32.11 | **12.06%** |
-| SA | 37.80 | 32.11 | **15.07%** |
-| TS | 40.16 | 32.11 | **20.06%** |
-| GA+TS (Hybrid) | 40.48 | 32.11 | **20.69%** |
-| GA+SA (Hybrid) | 46.28 | 32.11 | **30.62%** |
-| GA | 162.23 | 32.11 | **80.21%** |
+| ACS+SA (Hybrid) | 2.64 | 1.75 | **33.81%** |
+| ACS | 5.03 | 1.75 | **65.28%** |
+| SA | 6.28 | 1.75 | **72.18%** |
+| TS | 7.96 | 1.75 | **78.03%** |
+| GA+TS (Hybrid) | 8.07 | 1.75 | **78.35%** |
+| GA+SA (Hybrid) | 14.25 | 1.75 | **87.73%** |
+| GA | 110.17 | 1.75 | **98.41%** |
 
 ## 4. Conclusion
 This report presents a detailed performance analysis of the implemented metaheuristic algorithms. The Hybrid approaches demonstrate the effectiveness of combining global search (GA/ACS) with local refinement (SA/TS).

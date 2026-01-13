@@ -1,14 +1,13 @@
 package tsp_project;
 
+import java.io.*;
+import java.util.*;
 import tsp_project.algorithms.*;
 import tsp_project.config.TSPConfig;
 import tsp_project.model.ExperimentResult;
 import tsp_project.model.TSPInstance;
 import tsp_project.model.TSPSolution;
 import tsp_project.utils.TSPUtils;
-
-import java.io.*;
-import java.util.*;
 
 /**
  * TSP Solver - Enhanced Metaheuristic Algorithms
@@ -28,12 +27,12 @@ public class TSPSolver {
         }
 
         List<Object> algorithms = Arrays.asList(
-                new SA(),
-                new TS(),
-                new GA(),
-                new GA_SA_TS(),
-                new ACS(),
-                new ACS_SA_TS()
+//                new SA(),
+//                new TS(),
+//                new GA(),
+//                new GA_SA_TS(),
+                new ACS()
+//                new ACS_SA_TS()
         );
 
         Map<String, Map<String, ExperimentResult>> allExperiments = new LinkedHashMap<>();

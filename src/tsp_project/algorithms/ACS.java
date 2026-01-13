@@ -200,18 +200,27 @@ public class ACS implements Algorithm {
         return candidates;
     }
 
-    private void updatePheromoneGlobal(double[][] pheromone, TSPSolution best, int n) {
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                pheromone[i][j] *= (1 - TSPConfig.RHO);
-            }
-        }
+    // private void updatePheromoneGlobalACO(double[][] pheromone, TSPSolution best, int n) {
+    //     for (int i = 0; i < n; i++) {
+    //         for (int j = 0; j < n; j++) {
+    //             pheromone[i][j] *= (1 - TSPConfig.RHO);
+    //         }
+    //     }
 
-        for (int i = 0; i < n; i++) {
-            int city1 = best.tour[i];
-            int city2 = best.tour[(i + 1) % n];
-            pheromone[city1][city2] += TSPConfig.PHEROMONE_INIT_FACTOR / best.cost;
-            pheromone[city2][city1] += TSPConfig.PHEROMONE_INIT_FACTOR / best.cost;
-        }
+    //     for (int i = 0; i < n; i++) {
+    //         int city1 = best.tour[i];
+    //         int city2 = best.tour[(i + 1) % n];
+    //         pheromone[city1][city2] += TSPConfig.PHEROMONE_INIT_FACTOR / best.cost;
+    //         pheromone[city2][city1] += TSPConfig.PHEROMONE_INIT_FACTOR / best.cost;
+    //     }
+    // }
+    private void updatePheromoneGlobal(double[][] pheromone, TSPSolution bestSoFar, int n) {
+    double delta = 1.0 / bestSoFar.cost; // Δτ = 1 / L^bs
+    for (int i = 0; i < n; i++) {
+        int city1 = bestSoFar.tour[i];
+        int city2 = bestSoFar.tour[(i + 1) % n];
+        pheromone[city1][city2] = (1 - TSPConfig.RHO) * pheromone[city1][city2] + TSPConfig.RHO * delta;
+        pheromone[city2][city1] = pheromone[city1][city2];  
     }
+}
 }
