@@ -110,8 +110,7 @@ public class TSPSolver {
         System.out.println("     [Simulated Annealing - SA]");
         System.out.printf("       %-28s : %.2f%n", "Cooling Rate", TSPConfig.SA_COOLING_RATE);
         System.out.printf("       %-28s : %d%n", "Max Iterations per Temp", TSPConfig.SA_MAX_ITERATIONS);
-        System.out.printf("       %-28s : %s%n", "Neighborhood Structure",
-                "2-Opt (3-Opt if N > " + TSPConfig.LARGE_INSTANCE_THRESHOLD + ")");
+        System.out.printf("       %-28s : %s%n", "Neighborhood Structure","2-Opt ");
         System.out.printf("       %-28s : %s%n", "Initial Temperature",
                 "Adaptive (0.1 * Cost for Standalone, 0.002 * Cost for Hybrid)");
         System.out.println();

@@ -21,7 +21,6 @@ public class TSPConfig {
     // SA Parameters
     public static final double SA_COOLING_RATE = 0.95;
     public static final int SA_MAX_ITERATIONS = 1000;
-    public static final int LARGE_INSTANCE_THRESHOLD = 200; // For 3-opt
     
     // Hybrid Budget Factors
     public static final double HYBRID_PHASE1_FACTOR = 0.90;

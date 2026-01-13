@@ -1,11 +1,10 @@
 package tsp_project.algorithms;
 
+import java.util.concurrent.ThreadLocalRandom;
 import tsp_project.config.TSPConfig;
 import tsp_project.model.TSPInstance;
 import tsp_project.model.TSPSolution;
 import tsp_project.utils.TSPUtils;
-import java.util.Arrays;
-import java.util.concurrent.ThreadLocalRandom;
 
 public class SA implements Algorithm {
     @Override
@@ -42,17 +41,15 @@ public class SA implements Algorithm {
         double temperature = currentCost * initialTempRatio;
         int evaluations = 1;
 
-        boolean use3Opt = n > TSPConfig.LARGE_INSTANCE_THRESHOLD;
+        
 
         while (evaluations < budget) {
             for (int iter = 0; iter < TSPConfig.SA_MAX_ITERATIONS && evaluations < budget; iter++) {
                 int[] neighborTour = currentTour.clone();
 
-                if (use3Opt) {
-                    threeOptSwap(neighborTour, n);
-                } else {
+                
                     twoOptSwap(neighborTour, n);
-                }
+                 
 
                 int neighborCost = TSPUtils.calculateTourCost(neighborTour, instance.distance, n);
                 evaluations++;
@@ -88,33 +85,6 @@ public class SA implements Algorithm {
         reverseSegment(tour, i, j);
     }
 
-    public void threeOptSwap(int[] tour, int n) {
-        int i = ThreadLocalRandom.current().nextInt(1, n - 3);
-        int j = ThreadLocalRandom.current().nextInt(i + 1, n - 1);
-        int k = ThreadLocalRandom.current().nextInt(j + 1, n);
-
-        int moveType = ThreadLocalRandom.current().nextInt(8);
-
-        switch (moveType) {
-            case 0:
-                reverseSegment(tour, i, j);
-                break;
-            case 1:
-                reverseSegment(tour, j, k);
-                break;
-            case 2:
-                int[] temp = Arrays.copyOfRange(tour, i, j);
-                System.arraycopy(tour, j, tour, i, k - j);
-                System.arraycopy(temp, 0, tour, i + (k - j), temp.length);
-                break;
-            case 3:
-                reverseSegment(tour, i, j);
-                reverseSegment(tour, j, k);
-                break;
-            default:
-                twoOptSwap(tour, n);
-        }
-    }
 
     public void reverseSegment(int[] tour, int i, int j) {
         while (i < j) {

@@ -215,7 +215,7 @@ public class ACS implements Algorithm {
     //     }
     // }
     private void updatePheromoneGlobal(double[][] pheromone, TSPSolution bestSoFar, int n) {
-    double delta = 1.0 / bestSoFar.cost; // Δτ = 1 / L^bs
+    double delta = 1.0 / bestSoFar.cost;  
     for (int i = 0; i < n; i++) {
         int city1 = bestSoFar.tour[i];
         int city2 = bestSoFar.tour[(i + 1) % n];
